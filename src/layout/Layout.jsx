@@ -1,26 +1,28 @@
-  import React, { useState } from 'react';
+  import React, { useEffect, useState } from 'react';
   import Header from './Header'; 
-  import Footer from './Footer'; 
   import { Outlet } from 'react-router-dom';
-  import { FrameProvider } from '../cart/FrameProvider';  // Import FrameContext
   import './layout.style.css';
   export default function Layout() {
-    const [menuBar, setMenuBar] = useState(false);  // Sidebar state in Layout
+    const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'light');
 
-  
-    const toggleSidebar = () => {
-      setMenuBar(!menuBar);
+    const toggleTheme = () => {
+      setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
     };
 
+    useEffect(() => {
+      localStorage.setItem('portfolio-theme', theme);
+    }, [theme]);
+
     return (
-      <FrameProvider>  {/* Wrap the whole layout inside FrameProvider */}
-      <div className={`layout ${menuBar ? 'sidebar-open' : ''}`}>
-        <Header toggleSidebar={toggleSidebar} menuBar={menuBar} />  {/* Pass menuBar state to Header */}
+      <div className="layout" data-theme={theme}>
+        <Header
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
         
         <div className="content">
           <Outlet />
         </div>
       </div>
-    </FrameProvider>
     );
   }
