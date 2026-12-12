@@ -102,7 +102,7 @@ Idea:"With a focus on building scalable and efficient applications, I thrive on 
 
 skill:"I believe in the power of data to drive decisions and enhance user engagement. My experience in data visualization enables me to transform complex datasets into meaningful insights, making it easier for stakeholders to understand and act upon the information.",
 
-key:"I am constantly exploring new technologies and methodologies to improve my craft, and I am excited about opportunities to collaborate with others who share my passion for technology and innovation.",
+conclusion:"I am constantly exploring new technologies and methodologies to improve my craft, and I am excited about opportunities to collaborate with others who share my passion for technology and innovation.",
   
   
     },

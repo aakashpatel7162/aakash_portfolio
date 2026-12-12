@@ -1,11 +1,12 @@
-import React, { useContext, useState, useEffect, useRef } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { FrameContext } from '../cart/FrameProvider';
 import './components.style.css';
 import data from '../constant/data';
 
 export default function Contact() {
-  const { contactInfo, clickFrameis } = useContext(FrameContext);
+  const { clickFrameis } = useContext(FrameContext);
   const currentDeveloper = data.expertList[clickFrameis - 1];
+  const currentExpertise = currentDeveloper?.expertise;
 
   const [formData, setFormData] = useState({
     name: '',
@@ -18,10 +19,10 @@ export default function Contact() {
     if (clickFrameis) {
       setFormData((prevData) => ({
         ...prevData,
-        subject: `Inquiry about ${currentDeveloper.expertise}`,
+        subject: `Inquiry about ${currentExpertise}`,
       }));
     }
-  }, [clickFrameis]);
+  }, [clickFrameis, currentExpertise]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;

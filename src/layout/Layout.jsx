@@ -1,6 +1,5 @@
   import React, { useState } from 'react';
   import Header from './Header'; 
-  import Footer from './Footer'; 
   import { Outlet } from 'react-router-dom';
   import { FrameProvider } from '../cart/FrameProvider';  // Import FrameContext
   import './layout.style.css';

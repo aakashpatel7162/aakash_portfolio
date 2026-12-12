@@ -1,13 +1,10 @@
 import React from "react";
-import data from "../constant/data";
 import "./components.style.css";
 import IMAGES from "../assets/images";
 import { SiGithub } from "react-icons/si";
 import { AiFillLinkedin } from "react-icons/ai";
 import { AiOutlineDownload } from "react-icons/ai";
 const About = () => {
-  const { aboutUsPage } = data;
-
   return (
     <section class="about-us">
      

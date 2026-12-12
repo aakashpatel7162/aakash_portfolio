@@ -9,7 +9,7 @@ import { FrameContext } from '../cart/FrameProvider'; // Import FrameContext for
 export default function Header({ toggleSidebar, menuBar }) {
   const sidebarRef = useRef(null);  // Create a ref for the sidebar
   const { profile } = data;  // Destructure profile from data
-  const { contactInfo, setFrameVisible } = useContext(FrameContext); // Access contact data from FrameContext
+  const { contactInfo } = useContext(FrameContext); // Access contact data from FrameContext
 
   const [activeIndex, setActiveIndex] = useState(0); // Initialize to the first link
 
@@ -91,7 +91,7 @@ export default function Header({ toggleSidebar, menuBar }) {
     return () => {
       window.removeEventListener('scroll', handleScrollUpdate); // Clean up the event listener
     };
-  }, [data.header_list]);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
