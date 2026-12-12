@@ -1,13 +1,13 @@
 .main_back {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 95% 5%, rgba(94,234,212,.12), transparent 28%),
+    radial-gradient(circle at 95% 5%, rgba(56,189,248,.12), transparent 28%),
     #f8fafc;
 }
 
 .layout[data-theme="dark"] .main_back {
   background:
-    radial-gradient(circle at 95% 5%, rgba(94,234,212,.12), transparent 28%),
+    radial-gradient(circle at 95% 5%, rgba(56,189,248,.12), transparent 28%),
     #0b1730;
 }
 

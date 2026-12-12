@@ -29,7 +29,7 @@ const About = () => {
         <div className="hero-actions">
           <button
             className="primary-button"
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) }
           >
             Let’s work together
           </button>
@@ -54,6 +54,10 @@ const About = () => {
             <CalendarMonthOutlinedIcon />
           </a>
         </div>
+      </div>
+      <div className="hero-image" aria-label="Aakash Patel profile illustration">
+        <div className="hero-image-glow" />
+        <img src={IMAGES.aakash_gimini_image} alt="Aakash Patel" />
       </div>
     </section>
   );

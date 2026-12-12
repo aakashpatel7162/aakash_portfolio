@@ -25,13 +25,13 @@ const Experience = () => {
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
                   aria-expanded={isOpen}
                 >
-                  <span>
+                  <span className="experience-item-summary">
                     <h3 className="experience-item-title">{item.role}</h3>
                     <span className="experience-item-org">{item.org}</span>
-                    <span className="experience-item-meta">
-                      <span>{item.period}</span>
-                      <span>{item.location}</span>
-                    </span>
+                  </span>
+                  <span className="experience-item-meta">
+                    <span>{item.period}</span>
+                    <span>{item.location}</span>
                   </span>
                   <ExpandMoreOutlinedIcon />
                 </button>

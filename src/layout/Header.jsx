@@ -3,6 +3,7 @@ import data from "../constant/data";
 import './layout.style.css';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 
 const SECTION_IDS = ['home', 'experience', 'overview', 'contact'];
 
@@ -59,7 +60,9 @@ export default function Header({ theme, toggleTheme }) {
           {theme === 'light' ? <DarkModeOutlinedIcon /> : <LightModeOutlinedIcon />}
         </button>
         <div className="profile_section">
-          <img src={profile.img} alt="" className="profile_image" />
+          <span className="profile_avatar" aria-hidden="true">
+            <AccountCircleOutlinedIcon />
+          </span>
           <div className="profile_info">
             <span>{profile.name}</span>
             <small>{profile.occupation}</small>

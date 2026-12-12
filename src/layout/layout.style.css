@@ -9,7 +9,7 @@
   --paper: #17233d;
   --soft: #111d35;
   --line: #2d3c59;
-  --accent-dark: #5eead4;
+  --accent-dark: #38bdf8;
   --navy: #081224;
   background: #0b1730;
   color: #edf2f7;
@@ -60,8 +60,8 @@
 
 .nav_link:hover,
 .active_nav_ink {
-  color: #0f766e;
-  background: #ecfdf5;
+  color: #0369a1;
+  background: #e0f2fe;
 }
 
 .header-actions {
@@ -76,9 +76,9 @@
   height: 40px;
   padding: 0;
   place-items: center;
-  color: #0f766e;
-  background: #ecfdf5;
-  border: 1px solid #99f6e4;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
   border-radius: 50%;
   cursor: pointer;
   transition: transform .2s ease, background .2s ease;
@@ -89,9 +89,9 @@
 }
 
 .layout[data-theme="dark"] .theme-toggle {
-  color: #5eead4;
-  background: rgba(94,234,212,.1);
-  border-color: rgba(94,234,212,.28);
+  color: #38bdf8;
+  background: rgba(56,189,248,.1);
+  border-color: rgba(56,189,248,.28);
 }
 
 .profile_section {
@@ -100,11 +100,26 @@
   gap: .65rem;
 }
 
-.profile_image {
+.profile_avatar {
+  display: grid;
   width: 38px;
   height: 38px;
-  object-fit: cover;
+  place-items: center;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
   border-radius: 50%;
+}
+
+.profile_avatar svg {
+  width: 25px;
+  height: 25px;
+}
+
+.layout[data-theme="dark"] .profile_avatar {
+  color: #38bdf8;
+  background: rgba(56,189,248,.1);
+  border-color: rgba(56,189,248,.28);
 }
 
 .profile_info {
@@ -135,8 +150,38 @@
 
 .layout[data-theme="dark"] .nav_link:hover,
 .layout[data-theme="dark"] .active_nav_ink {
-  color: #5eead4;
-  background: rgba(94,234,212,.1);
+  color: #38bdf8;
+  background: rgba(56,189,248,.1);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 900;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  align-items: center;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(3,105,161,.14);
+}
+
+.layout[data-theme="dark"] .back-to-top {
+  color: #38bdf8;
+  background: rgba(56,189,248,.1);
+  border-color: rgba(56,189,248,.28);
 }
 
 @media (max-width: 720px) {

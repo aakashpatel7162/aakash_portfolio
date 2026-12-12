@@ -6,15 +6,15 @@
   --paper: #ffffff;
   --soft: #f4f7fb;
   --line: #dde5ef;
-  --accent: #5eead4;
-  --accent-dark: #0f766e;
+  --accent: #38bdf8;
+  --accent-dark: #0369a1;
   --navy: #0b1736;
 }
 
 .hero-section {
   min-height: calc(100vh - 76px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
   align-items: center;
   gap: clamp(3rem, 8vw, 8rem);
   max-width: 1180px;
@@ -24,6 +24,64 @@
 
 .hero-copy {
   max-width: 680px;
+}
+
+.hero-image {
+  position: relative;
+  display: grid;
+  min-height: 540px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.hero-image-glow {
+  position: absolute;
+  inset: 12% 6% 8%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(56,189,248,.25), transparent 56%),
+    linear-gradient(145deg, #e0f2fe, #bae6fd);
+  border-radius: 28px;
+  transform: none;
+}
+
+.hero-image img {
+  position: relative;
+  width: min(100%, 390px);
+  max-height: 510px;
+  object-fit: contain;
+  object-position: center bottom;
+  padding: .4rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(224,242,254,.78));
+  border: 1px solid rgba(125,211,252,.72);
+  border-radius: 28px;
+  box-shadow:
+    0 28px 55px rgba(3,105,161,.16),
+    inset 0 1px rgba(255,255,255,.85);
+  filter: drop-shadow(0 22px 35px rgba(3,105,161,.14));
+  z-index: 1;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 7%;
+  width: 74px;
+  height: 74px;
+  background:
+    linear-gradient(135deg, transparent 48%, rgba(56,189,248,.7) 49%, rgba(56,189,248,.7) 51%, transparent 52%),
+    linear-gradient(45deg, transparent 48%, rgba(56,189,248,.7) 49%, rgba(56,189,248,.7) 51%, transparent 52%);
+  background-size: 14px 14px;
+  opacity: .55;
+  z-index: 0;
+}
+
+.layout[data-theme="dark"] .hero-image img {
+  background: linear-gradient(145deg, rgba(23,35,61,.92), rgba(17,29,53,.92));
+  border-color: rgba(56,189,248,.38);
+  box-shadow:
+    0 28px 55px rgba(0,0,0,.32),
+    inset 0 1px rgba(255,255,255,.08);
 }
 
 .eyebrow,
@@ -117,6 +175,7 @@
 .secondary-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 32px rgba(15, 23, 42, .12);
+  cursor: pointer;
 }
 
 .social-row {
@@ -143,15 +202,15 @@
 }
 
 .social-row .schedule-call-link {
-  color: #0f766e;
-  background: #ecfdf5;
-  border-color: #99f6e4;
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: #7dd3fc;
 }
 
 .layout[data-theme="dark"] .social-row .schedule-call-link {
-  color: #5eead4;
-  background: rgba(94,234,212,.1);
-  border-color: rgba(94,234,212,.28);
+  color: #38bdf8;
+  background: rgba(56,189,248,.1);
+  border-color: rgba(56,189,248,.28);
 }
 
 .experience-section,
@@ -205,7 +264,7 @@
 
 .experience-item:hover {
   transform: translateY(-3px);
-  border-color: #b9e9e3;
+  border-color: #bae6fd;
   box-shadow: 0 18px 45px rgba(15,23,42,.08);
 }
 
@@ -240,6 +299,11 @@
   cursor: pointer;
 }
 
+.experience-item-summary {
+  display: block;
+  min-width: 0;
+}
+
 .experience-toggle > svg {
   flex: 0 0 auto;
   color: var(--accent-dark);
@@ -262,17 +326,23 @@
 
 .experience-item-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
-  margin-top: .65rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .35rem;
+  margin-left: auto;
+  padding-left: 1.5rem;
   color: var(--muted);
   font-size: .78rem;
   font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .experience-details {
   display: grid;
   grid-template-rows: 0fr;
+  width: 100%;
+  justify-items: start;
   opacity: 0;
   transition: grid-template-rows .28s ease, opacity .25s ease;
 }
@@ -283,6 +353,7 @@
 }
 
 .experience-details ul {
+  width: 100%;
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -296,9 +367,12 @@
 
 .experience-details li {
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
   padding-left: 1.25rem;
   color: var(--muted);
   line-height: 1.65;
+  text-align: left;
 }
 
 .experience-details li + li {
@@ -365,6 +439,7 @@
   border: 1px solid var(--line);
   border-radius: 0;
   box-shadow: none;
+  font-family: "Manrope", "Segoe UI", sans-serif;
 }
 
 .education-card-content {
@@ -397,7 +472,7 @@
 .education-label {
   color: var(--accent-dark);
   font-family: "Outfit", "Manrope", sans-serif;
-  font-size: clamp(.9rem, 1.5vw, 1.08rem);
+  font-size: clamp(.95rem, 1.6vw, 1.12rem);
   font-weight: 800;
   letter-spacing: .035em;
   text-transform: uppercase;
@@ -406,7 +481,8 @@
 .education-year,
 .education-card-middle strong {
   color: var(--accent-dark);
-  font-size: .82rem;
+  font-family: "Outfit", "Manrope", sans-serif;
+  font-size: .86rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -414,17 +490,19 @@
 .education-card-middle h3 {
   margin: 0;
   color: var(--ink);
-  font-size: .92rem;
-  font-weight: 700;
+  font-family: "Outfit", "Manrope", sans-serif;
+  font-size: .98rem;
+  font-weight: 650;
   line-height: 1.35;
 }
 
 .education-detail {
   width: 100%;
   margin: 0;
-  color: var(--muted);
-  font-size: .72rem;
-  line-height: 1.35;
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.45;
   text-align: left;
 }
 
@@ -504,13 +582,13 @@
 .skill-flip-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 286px;
+  grid-auto-rows: 238px;
   gap: .75rem;
 }
 
 .skill-flip-card {
   width: 100%;
-  height: 286px;
+  height: 238px;
   padding: 0;
   background: transparent;
   border: 0;
@@ -538,22 +616,25 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 1.15rem;
+  padding: 1.35rem;
   overflow: hidden;
   border-radius: 14px;
   backface-visibility: hidden;
   text-align: left;
   font-family: "Manrope", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .skill-card-front {
   color: #111827;
   background:
-    radial-gradient(circle at 92% 8%, rgba(94,234,212,.19), transparent 33%),
+    radial-gradient(circle at 92% 8%, rgba(56,189,248,.19), transparent 33%),
     linear-gradient(145deg, #ffffff, #f1f7f7);
   border: 1px solid #dde5ef;
   box-shadow: inset 0 1px rgba(255,255,255,.8);
-  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  transform: translateZ(0);
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .skill-card-front::before {
@@ -561,31 +642,30 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: linear-gradient(180deg, #5eead4, #0f766e);
+  background: linear-gradient(180deg, #38bdf8, #0369a1);
   border-radius: 14px 0 0 14px;
 }
 
 .skill-flip-card:hover .skill-card-front {
-  border-color: #99f6e4;
+  border-color: #7dd3fc;
   box-shadow: 0 12px 28px rgba(15,23,42,.09);
-  transform: translateY(-3px);
 }
 
 .skill-card-icon {
   display: grid;
-  width: 52px;
-  height: 52px;
-  margin-bottom: .75rem;
+  width: 46px;
+  height: 46px;
+  margin-bottom: .65rem;
   place-items: center;
-  color: #0f766e;
-  background: #ccfbf1;
+  color: #0369a1;
+  background: #e0f2fe;
   border-radius: 14px;
   box-shadow: 0 9px 22px rgba(15,118,110,.13);
 }
 
 .skill-card-icon svg {
-  width: 27px;
-  height: 27px;
+  width: 24px;
+  height: 24px;
 }
 
 .skill-card-name {
@@ -610,11 +690,11 @@
   justify-content: flex-start;
   color: #fff;
   background:
-    radial-gradient(circle at 88% 12%, rgba(94,234,212,.22), transparent 28%),
-    linear-gradient(145deg, #0f766e 0%, #0b1736 72%);
-  border: 1px solid rgba(94,234,212,.28);
+    radial-gradient(circle at 88% 12%, rgba(56,189,248,.22), transparent 28%),
+    linear-gradient(145deg, #0369a1 0%, #0b1736 72%);
+  border: 1px solid rgba(56,189,248,.28);
   box-shadow: inset 0 1px rgba(255,255,255,.12);
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0);
 }
 
 .skill-card-back::before {
@@ -623,8 +703,8 @@
   inset: 0;
   opacity: .16;
   background-image:
-    linear-gradient(rgba(94,234,212,.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(94,234,212,.22) 1px, transparent 1px);
+    linear-gradient(rgba(56,189,248,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.22) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: linear-gradient(to bottom, transparent 10%, #000 72%);
 }
@@ -637,7 +717,7 @@
 .skill-card-category {
   display: block;
   margin-bottom: .45rem;
-  color: #5eead4;
+  color: #38bdf8;
   font-family: "Outfit", "Manrope", sans-serif;
   font-size: .68rem;
   font-weight: 700;
@@ -647,19 +727,24 @@
 
 .skill-card-front .skill-card-category {
   display: inline-flex;
-  margin-bottom: .7rem;
+  max-width: 100%;
+  margin-bottom: .55rem;
   padding: .34rem .58rem;
   color: var(--accent-dark);
   background: rgba(15,118,110,.08);
   border: 1px solid rgba(15,118,110,.14);
   border-radius: 99px;
+  font-size: .58rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .skill-card-back .skill-card-name {
   margin-bottom: .65rem;
   color: #fff;
   font-family: "Outfit", "Manrope", sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -.025em;
 }
@@ -673,7 +758,7 @@
 
 .detail-description {
   color: #d7e1f2;
-  font-size: .74rem;
+  font-size: .68rem;
   font-weight: 500;
   line-height: 1.55;
   letter-spacing: -.005em;
@@ -686,7 +771,7 @@
   padding-top: .55rem;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid rgba(94,234,212,.22);
+  border-top: 1px solid rgba(56,189,248,.22);
 }
 
 .diagram-part {
@@ -718,13 +803,13 @@
 
 .diagram-node-main {
   color: #0b1736;
-  background: #5eead4;
-  border-color: #5eead4;
+  background: #38bdf8;
+  border-color: #38bdf8;
 }
 
 .diagram-arrow {
   display: inline-block;
-  color: #5eead4;
+  color: #38bdf8;
   font-size: .65rem;
   font-weight: 900;
   animation: flowArrow 1.15s ease-in-out infinite;
@@ -785,7 +870,7 @@
 .layout[data-theme="dark"] .education-label,
 .layout[data-theme="dark"] .education-year,
 .layout[data-theme="dark"] .education-card-middle strong {
-  color: #5eead4;
+  color: #38bdf8;
 }
 
 .layout[data-theme="dark"] .education-card-middle h3 {
@@ -807,19 +892,19 @@
 .layout[data-theme="dark"] .skill-card-front {
   color: #edf2f7;
   background:
-    radial-gradient(circle at 92% 8%, rgba(94,234,212,.12), transparent 34%),
+    radial-gradient(circle at 92% 8%, rgba(56,189,248,.12), transparent 34%),
     linear-gradient(145deg, #17233d, #111d35);
   border-color: #2d3c59;
 }
 
 .layout[data-theme="dark"] .skill-card-front .skill-card-category {
-  background: rgba(94,234,212,.1);
-  border-color: rgba(94,234,212,.18);
+  background: rgba(56,189,248,.1);
+  border-color: rgba(56,189,248,.18);
 }
 
 .layout[data-theme="dark"] .skill-card-icon {
-  color: #5eead4;
-  background: rgba(94,234,212,.1);
+  color: #38bdf8;
+  background: rgba(56,189,248,.1);
 }
 
 .layout[data-theme="dark"] .skill-card-hint {
@@ -828,15 +913,19 @@
 
 .skill-card-front .skill-card-name {
   font-family: "Outfit", "Manrope", sans-serif;
-  font-size: 1.32rem;
-  font-weight: 700;
-  letter-spacing: -.045em;
-  line-height: 1.15;
+  max-width: 100%;
+  font-size: clamp(.92rem, 1.05vw, 1.02rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.22;
+  overflow-wrap: normal;
+  text-wrap: balance;
+  white-space: normal;
 }
 
 .skill-card-front .skill-card-hint {
   font-family: "Manrope", "Segoe UI", sans-serif;
-  font-size: .65rem;
+  font-size: .61rem;
   font-weight: 700;
   letter-spacing: .08em;
 }
@@ -993,6 +1082,14 @@
     padding-top: 4rem;
   }
 
+  .hero-image {
+    min-height: 430px;
+  }
+
+  .hero-image img {
+    max-height: 430px;
+  }
+
   .skill-flip-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1038,6 +1135,14 @@
     font-size: clamp(2.85rem, 14vw, 4.2rem);
   }
 
+  .hero-image {
+    min-height: 340px;
+  }
+
+  .hero-image img {
+    max-height: 340px;
+  }
+
   .hero-role {
     flex-wrap: wrap;
     white-space: normal;
@@ -1047,6 +1152,18 @@
     grid-template-columns: 1fr;
     gap: .75rem;
     padding: 1.35rem;
+  }
+
+  .experience-toggle {
+    flex-wrap: wrap;
+  }
+
+  .experience-item-meta {
+    width: 100%;
+    align-items: flex-start;
+    margin-left: 0;
+    padding-left: 0;
+    text-align: left;
   }
 
   .education-timeline,
