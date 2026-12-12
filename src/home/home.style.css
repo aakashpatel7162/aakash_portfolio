@@ -1,24 +1,21 @@
-
 .main_back {
-    position: relative;
-    overflow: auto; 
-    background-image: url(https://images.unsplash.com/photo-1607706189992-eae578626c86?auto=format&fit=crop&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y29kaW5nfGVufDB8fDB8fHww);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 100vh; 
-    width: 100%;
-  }
-  
-  .scrollable-container {
-    height: 300px; /* Set a specific height if you want scrolling to work within a fixed area */
-    overflow-y: auto; /* Enables vertical scrolling */
-  }
-  .aboutus {
-    transition: margin-top 0.8s ease; 
-    margin-top: 4rem; 
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 95% 5%, rgba(94,234,212,.12), transparent 28%),
+    #f8fafc;
+}
+
+.layout[data-theme="dark"] .main_back {
+  background:
+    radial-gradient(circle at 95% 5%, rgba(94,234,212,.12), transparent 28%),
+    #0b1730;
+}
+
+.aboutus {
+  transition: opacity .6s ease, transform .6s ease;
 }
 
 .aboutus.slide-down {
-    margin-top: 20px; 
+  opacity: 1;
+  transform: translateY(0);
 }

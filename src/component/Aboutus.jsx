@@ -4,64 +4,56 @@ import IMAGES from "../assets/images";
 import { SiGithub } from "react-icons/si";
 import { AiFillLinkedin } from "react-icons/ai";
 import { AiOutlineDownload } from "react-icons/ai";
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+
 const About = () => {
   return (
-    <section class="about-us">
-     
-      <div class="about-image">
-        <img src={IMAGES.mySelf_image} alt="Your Name" />
-        <div className="buttons">
+    <section className="hero-section">
+      <div className="hero-copy">
+        <span className="eyebrow">Hello, I'm Aakash Patel.</span>
+        <h1>I build scalable digital products &amp; AI-powered experiences.</h1>
+        <div className="hero-role">
+          <span>Software Developer</span>
+          <span className="hero-role-divider" aria-hidden="true">|</span>
+          <span>Frontend &amp; Backend Engineering</span>
+          <span className="hero-role-divider" aria-hidden="true">|</span>
+          <span>AI Integrations</span>
+        </div>
+        <p>
+          Full-stack software developer with nearly 4 years of experience
+          building high-performance web applications and AI-powered solutions
+          using React.js, Node.js, TypeScript, and modern technologies. Focused
+          on creating scalable architectures, optimizing application performance,
+          and delivering production-ready products.
+        </p>
+        <div className="hero-actions">
           <button
-            className="button-64"
-            onClick={() => window.scroll({ top: 1800, behavior: "smooth" })}
+            className="primary-button"
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
           >
-            Contact Me
+            Let’s work together
           </button>
-
-          <a
-            href={IMAGES.my_resume}
-            download="aakash_resume.pdf"
-            style={{ textDecoration: "none" }}
-          >
-            <button className="button-64">
-              {" "}
-              <AiOutlineDownload size={20} />
-              Resume
-            </button>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/aakash-patel-9b24531a2/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social_icons"
-            style={{ color: "#0A66C8" }}
-          >
-            <AiFillLinkedin size={25} />
-          </a>
-          <a
-            href="https://github.com/aakashpatel7162"
-            target="_blank"
-            rel="noopener noreferrer "
-            className="social_icons"
-            style={{ color: "black" }}
-          >
-            <SiGithub size={25} />
+          <a className="secondary-button" href={IMAGES.my_resume} download="aakash_resume.pdf">
+            <AiOutlineDownload size={19} />
+            Download resume
           </a>
         </div>
-      </div>
-      <div class="about-content">
-        <h2>About Me</h2>
-        <p>
-          I am a passionate software developer with extensive experience in
-          building responsive, user-centric web applications. Proficient in
-          modern JavaScript frameworks such as React.js and Node.js, I focus on
-          writing clean, maintainable code and optimizing performance.
-        </p>
-        <p>
-          Adept at translating UI/UX designs into high-quality code, I ensure
-          cross-browser compatibility and adherence to accessibility standards,
-          creating seamless experiences for all users.
-        </p>
+        <div className="social-row">
+          <a href="https://www.linkedin.com/in/aakash-patel-9b24531a2/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <AiFillLinkedin size={22} />
+          </a>
+          <a href="https://github.com/aakashpatel7162" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <SiGithub size={21} />
+          </a>
+          <a
+            className="schedule-call-link"
+            href="mailto:aakashpatel7162@gmail.com?subject=Schedule%20a%20call&body=Hi%20Aakash,%0D%0A%0D%0AI%20would%20like%20to%20schedule%20a%20call.%20Please%20share%20your%20available%20times."
+            aria-label="Schedule a call"
+            title="Schedule a call"
+          >
+            <CalendarMonthOutlinedIcon />
+          </a>
+        </div>
       </div>
     </section>
   );

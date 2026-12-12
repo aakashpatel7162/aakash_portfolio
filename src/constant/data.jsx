@@ -5,6 +5,37 @@ import { FaNodeJs } from 'react-icons/fa';
 
 const data = {
   header_list: ["Home", "Experience", "Overview", "Contact"],
+  resumeSkills: [
+    {
+      category: "Frontend",
+      skills: [
+        "React.js", "JavaScript (ES6+)", "TypeScript", "Redux",
+        "Tailwind CSS", "Material UI", "HTML5 & CSS3"
+      ]
+    },
+    {
+      category: "Backend & AI Integrations",
+      skills: [
+        "Node.js & Express.js", "FastAPI", "REST APIs & API Gateways",
+        "WebSockets / Socket.IO", "Microservices"
+      ]
+    },
+    {
+      category: "Databases & DevOps",
+      skills: [
+        "MongoDB", "MySQL & SQL", "Redis", "Docker",
+        "CI/CD (CircleCI & SonarQube)", "AWS (EC2, S3) & GCP"
+      ]
+    },
+    {
+      category: "Tools & Core Engineering",
+      skills: [
+        "Git & GitHub", "Postman & Swagger",
+        "AI Dev Tools (Cursor, Copilot, Claude Code)",
+        "JWT Auth & Security"
+      ]
+    }
+  ],
   // my_resume:my_resume,
 
 
@@ -109,29 +140,72 @@ conclusion:"I am constantly exploring new technologies and methodologies to impr
    // data.js
  experienceData : [
   {
-    role:"Frontend Development Specialist",
-    org:"Actual Pixel",
-    description:" Built a scalable Front- end architecture using React.js, to handle high traffic and data sets. Designed a responsive and mobile-first front-end using React and Material-UI, resulting in a increase in mobile traffic. Implemented RESTful APIs to allow seamless communication between the front-end and the back-end services."
+    role:"Software Developer",
+    org:"Lalitech India",
+    period:"Mar 2025 – Present",
+    location:"Pune (Onsite)",
+    highlights:[
+      "Architected a multi-LLM AI communication assistant from scratch using React.js and FastAPI.",
+      "Cut workplace draft generation time by 40% with dynamic quality scoring.",
+      "Built accessible, high-performance React frontends and increased session retention by 20%.",
+      "Automated AI email generation and meeting summaries, and integrated Stripe subscriptions."
+    ]
   },
   {
     role:"Software Developer",
     org:"Actual Pixel",
-    description:"Served as a key front-end resource across multiple projects, successfully implementing critical features,improving UI/UX, and optimizing performance, while collaborating closely with teams to deliver impactful, high- quality solutions using React, Node and modern web technologies"
+    period:"Mar 2023 – Mar 2025",
+    location:"Hyderabad (Remote)",
+    highlights:[
+      "Optimized React component trees and state flow, improving loading speeds by 30%.",
+      "Designed Node.js REST APIs with sub-200ms response times.",
+      "Established CI/CD pipelines with SonarQube and CircleCI, reducing deployment bugs by 25%.",
+      "Led Agile planning and code reviews with a 95%+ on-time feature delivery rate."
+    ]
   },
   {
-    role: "Service Associate",
-    org:"Taleperformance",
-    description: "Expert I led the operations of a high- performing eCommerce website, managing a team of 12 members. I strategically assigned tasks, collaborated with the tech team, and worked closely with clients to deliver tailored solutions, driving business growth and optimizing product performance across the platform."
+    role:"Senior Service Associate",
+    org:"Teleperformance",
+    period:"Mar 2021 – Mar 2023",
+    location:"Indore (Onsite)",
+    highlights:[
+      "Managed a high-traffic eCommerce platform and led a team of 12.",
+      "Optimized workflows, customer retention and conversion rates.",
+      "Collaborated with client stakeholders to resolve platform issues and improve service delivery."
+    ]
   },
-  {
-    role: "Side Engineer Intern",
-    org: "Reliance Digital",
-    description: "Delivered 1FT demos and technical presentations explaining internet architecture, protocols, and network configurations. Led the end-to-end setup and integration of internet services, ensuring optimized performance and reliable connectivity in enterprise environments.",
-  },
-  
-  
 ],
 
+ educationData: [
+  {
+    level:"High School",
+    school:"Lions Higher Secondary School",
+    period:"2014",
+    score:"73.5%",
+    detail:"Maths"
+  },
+  {
+    level:"Higher Secondary",
+    school:"St. Anthony Gianlls Convent School",
+    period:"2016",
+    score:"76.8%",
+    detail:"Maths"
+  },
+  {
+    level:"Bachelor of Engineering",
+    school:"University Institute of Technology, Barkatullah University, Bhopal",
+    period:"Aug 2016 – Jun 2020",
+    score:"7.2 CGPA",
+    detail:"Bachelor of Engineering in Electronics and Communication"
+  },
+  {
+    level:"Project Internship",
+    school:"Reliance Jio",
+    period:"Jul 2020 – Dec 2020",
+    score:"1st rank",
+    detail:"4G router integration, system testing and troubleshooting"
+  }
+],
 
     
     
