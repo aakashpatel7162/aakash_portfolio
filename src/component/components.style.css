@@ -356,13 +356,13 @@
 
 .education-card {
   display: grid;
-  min-height: 82px;
+  min-height: 74px;
   grid-template-columns: auto 1fr;
-  gap: 1.15rem;
-  padding: .82rem 1.35rem;
+  gap: .9rem;
+  padding: .42rem 1.1rem;
   align-items: center;
-  background: #0b1736;
-  border: 1px solid #1e3157;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 0;
   box-shadow: none;
 }
@@ -371,7 +371,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: .28rem;
+  gap: .18rem;
 }
 
 .education-card-top,
@@ -384,8 +384,8 @@
 
 .education-step {
   display: grid;
-  width: 58px;
-  height: 58px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   color: #0b1736;
   background: var(--accent);
@@ -395,7 +395,7 @@
 }
 
 .education-label {
-  color: #5eead4;
+  color: var(--accent-dark);
   font-family: "Outfit", "Manrope", sans-serif;
   font-size: clamp(.9rem, 1.5vw, 1.08rem);
   font-weight: 800;
@@ -405,7 +405,7 @@
 
 .education-year,
 .education-card-middle strong {
-  color: #5eead4;
+  color: var(--accent-dark);
   font-size: .82rem;
   font-weight: 800;
   white-space: nowrap;
@@ -413,8 +413,8 @@
 
 .education-card-middle h3 {
   margin: 0;
-  color: #fff;
-  font-size: 1rem;
+  color: var(--ink);
+  font-size: .92rem;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -422,9 +422,9 @@
 .education-detail {
   width: 100%;
   margin: 0;
-  color: #aebbd3;
-  font-size: .78rem;
-  line-height: 1.45;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.35;
   text-align: left;
 }
 
@@ -780,6 +780,20 @@
 .layout[data-theme="dark"] .education-card {
   background: #0b1736;
   border-color: #1e3157;
+}
+
+.layout[data-theme="dark"] .education-label,
+.layout[data-theme="dark"] .education-year,
+.layout[data-theme="dark"] .education-card-middle strong {
+  color: #5eead4;
+}
+
+.layout[data-theme="dark"] .education-card-middle h3 {
+  color: #fff;
+}
+
+.layout[data-theme="dark"] .education-detail {
+  color: #aebbd3;
 }
 
 .layout[data-theme="dark"] .resume-skill-card:hover {
