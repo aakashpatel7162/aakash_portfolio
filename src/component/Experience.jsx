@@ -1,40 +1,86 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import ExpandMoreOutlinedIcon from '@mui/icons-material/ExpandMoreOutlined';
-import data from "../constant/data"; 
-import './components.style.css'; 
+import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
+import data from '../constant/data';
+import { useReveal } from '../hooks/useReveal';
+import './components.style.css';
 
 const Experience = () => {
   const [openIndex, setOpenIndex] = useState(0);
+  const [sectionRef, isVisible] = useReveal();
 
   return (
-    <section className="experience-section" id="experience">
+    <section
+      ref={sectionRef}
+      className={`experience-section reveal-section ${isVisible ? 'is-visible' : ''}`}
+      id="experience"
+    >
       <div className="section-heading">
-        <span>Career journey</span>
+        <span>Career Journey</span>
         <h2>Professional experience</h2>
-        <p>A track record of building useful products and improving user experiences.</p>
+        <p>
+          A track record of shipping scalable products, leading engineering
+          workflows, and improving user experiences.
+        </p>
       </div>
+
       <div className="experience-items">
         {data.experienceData.map((item, index) => {
           const isOpen = openIndex === index;
+          const isCurrent = item.period.toLowerCase().includes('present');
           return (
-            <article className={`experience-item ${isOpen ? 'open' : ''}`} key={item.role}>
-              <span className="experience-number">{String(index + 1).padStart(2, '0')}</span>
+            <article
+              className={`experience-item reveal-card ${isOpen ? 'open' : ''}`}
+              style={{ '--reveal-delay': `${index * 90}ms` }}
+              key={`${item.org}-${item.period}`}
+            >
+              <div className="experience-index-col">
+                <span className="experience-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+
               <div className="experience-item-content">
                 <button
+                  type="button"
                   className="experience-toggle"
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
                   aria-expanded={isOpen}
                 >
-                  <span className="experience-item-summary">
-                    <h3 className="experience-item-title">{item.role}</h3>
-                    <span className="experience-item-org">{item.org}</span>
+                  <div className="experience-item-summary">
+                    <div className="experience-title-row">
+                      <h3 className="experience-item-title">{item.role}</h3>
+                      {isCurrent && (
+                        <span className="current-badge">
+                          <span className="current-pulse" aria-hidden="true" />
+                          Current
+                        </span>
+                      )}
+                    </div>
+                    <span className="experience-item-org">
+                      <WorkOutlineRoundedIcon fontSize="inherit" aria-hidden="true" />
+                      {item.org}
+                    </span>
+                  </div>
+
+                  <div className="experience-item-meta">
+                    <span>
+                      <CalendarTodayOutlinedIcon fontSize="inherit" aria-hidden="true" />
+                      {item.period}
+                    </span>
+                    <span>
+                      <LocationOnOutlinedIcon fontSize="inherit" aria-hidden="true" />
+                      {item.location}
+                    </span>
+                  </div>
+
+                  <span className="experience-chevron" aria-hidden="true">
+                    <ExpandMoreOutlinedIcon />
                   </span>
-                  <span className="experience-item-meta">
-                    <span>{item.period}</span>
-                    <span>{item.location}</span>
-                  </span>
-                  <ExpandMoreOutlinedIcon />
                 </button>
+
                 <div className={`experience-details ${isOpen ? 'visible' : ''}`}>
                   <ul>
                     {item.highlights.map((highlight) => (

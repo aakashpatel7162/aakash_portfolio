@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
+import { useReveal } from '../hooks/useReveal';
 import './components.style.css';
 
 export default function Contact() {
   const [status, setStatus] = useState('');
+  const [sectionRef, isVisible] = useReveal();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -49,17 +53,57 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact-section" id="contact">
-      <div className="contact-copy">
+    <section
+      ref={sectionRef}
+      className={`contact-section reveal-section ${isVisible ? 'is-visible' : ''}`}
+      id="contact"
+    >
+      <div className="contact-copy reveal-card" style={{ '--reveal-delay': '0ms' }}>
         <span>Start a conversation</span>
-        <h2>Have a project in mind?</h2>
-        <p>Tell me what you’re building and I’ll get back to you with ideas and next steps.</p>
-        <a className="email-link" href="mailto:aakashpatel7162@gmail.com">
-          <EmailOutlinedIcon aria-hidden="true" />
-          <span>aakashpatel7162@gmail.com</span>
-        </a>
+        <h2>Have a project or role in mind?</h2>
+        <p>
+          Tell me what you’re building or hiring for, and I’ll get back to you
+          promptly with ideas and next steps.
+        </p>
+
+        <div className="contact-info-list">
+          <a className="contact-info-card" href="mailto:aakashpatel7162@gmail.com">
+            <span className="contact-info-icon" aria-hidden="true">
+              <EmailOutlinedIcon fontSize="small" />
+            </span>
+            <div>
+              <small>Email</small>
+              <strong>aakashpatel7162@gmail.com</strong>
+            </div>
+          </a>
+
+          <div className="contact-info-card">
+            <span className="contact-info-icon" aria-hidden="true">
+              <LocationOnOutlinedIcon fontSize="small" />
+            </span>
+            <div>
+              <small>Location</small>
+              <strong>Pune, India (Open to Remote &amp; Onsite)</strong>
+            </div>
+          </div>
+
+          <div className="contact-info-card">
+            <span className="contact-info-icon" aria-hidden="true">
+              <CheckCircleOutlineRoundedIcon fontSize="small" />
+            </span>
+            <div>
+              <small>Availability</small>
+              <strong>Full-time Roles &amp; Consulting</strong>
+            </div>
+          </div>
+        </div>
       </div>
-      <form onSubmit={handleSubmit} className="contact-form">
+
+      <form
+        onSubmit={handleSubmit}
+        className="contact-form reveal-card"
+        style={{ '--reveal-delay': '120ms' }}
+      >
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="name">Name</label>
@@ -67,10 +111,10 @@ export default function Contact() {
               id="name"
               type="text"
               name="name"
-              placeholder="Your name"
+              placeholder="Your full name"
               value={formData.name}
               onChange={handleInputChange}
-              maxLength={10}
+              maxLength={80}
               autoComplete="name"
               required
             />
@@ -90,6 +134,7 @@ export default function Contact() {
             />
           </div>
         </div>
+
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="phone">Phone number</label>
@@ -117,34 +162,45 @@ export default function Contact() {
               placeholder="What can I help with?"
               value={formData.subject}
               onChange={handleInputChange}
-              maxLength={80}
+              maxLength={100}
               required
             />
           </div>
         </div>
+
         <div className="form-group">
           <label htmlFor="message">Message</label>
           <textarea
             id="message"
             name="message"
-            placeholder="A few details about your project..."
+            placeholder="Share a few details about your project or opportunity..."
             rows="5"
             value={formData.message}
             onChange={handleInputChange}
-            maxLength={250}
+            maxLength={500}
             aria-describedby="message-counter"
             required
           />
           <div className="field-meta">
-            <span>Maximum 250 characters</span>
-            <span id="message-counter">{formData.message.length}/250</span>
+            <span>Maximum 500 characters</span>
+            <span id="message-counter">{formData.message.length}/500</span>
           </div>
         </div>
+
         <button type="submit" className="submit-button" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending...' : 'Send message'}
+          {status === 'sending' ? 'Sending message...' : 'Send message'}
         </button>
-        {status === 'success' && <p className="form-status success">Thanks! Your message has been sent.</p>}
-        {status === 'error' && <p className="form-status error">Something went wrong. Please email me directly.</p>}
+
+        {status === 'success' && (
+          <p className="form-status success">
+            Thanks for reaching out! Your message has been sent.
+          </p>
+        )}
+        {status === 'error' && (
+          <p className="form-status error">
+            Something went wrong. Please email me directly at aakashpatel7162@gmail.com.
+          </p>
+        )}
       </form>
     </section>
   );

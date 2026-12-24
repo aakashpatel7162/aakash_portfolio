@@ -1,21 +1,12 @@
 .main_back {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 95% 5%, rgba(56,189,248,.12), transparent 28%),
-    #f8fafc;
+    radial-gradient(circle at 90% 4%, rgba(2, 132, 199, 0.08), transparent 32%),
+    var(--bg);
 }
 
 .layout[data-theme="dark"] .main_back {
   background:
-    radial-gradient(circle at 95% 5%, rgba(56,189,248,.12), transparent 28%),
-    #0b1730;
-}
-
-.aboutus {
-  transition: opacity .6s ease, transform .6s ease;
-}
-
-.aboutus.slide-down {
-  opacity: 1;
-  transform: translateY(0);
+    radial-gradient(circle at 90% 4%, rgba(56, 189, 248, 0.09), transparent 32%),
+    var(--bg);
 }
