@@ -8,7 +8,7 @@ const data = {
   projectsData: [
     {
       id: "git-repo-risk-scanner",
-      title: "Git Repo Risk Scanner",
+      title: "Git Repo Scanner",
       category: "Security & DevOps Tooling",
       summary:
         "Built a repository risk scanner that accepts a GitHub or GitLab username, fetches public repositories, and audits them across three security and hygiene dimensions.",
@@ -19,6 +19,21 @@ const data = {
       ],
       techStack: ["React.js", "Node.js", "GitHub API", "GitLab API"],
       liveUrl: "https://git-repo-scanner-eta.vercel.app/",
+      featured: true
+    },
+       {
+      id: "data-mover-pro",
+      title: "DataMover Pro",
+      category: "Spreadsheet Automation",
+      summary:
+        "A web application that lets users upload Excel files, inspect their headers, and apply multiple data transformation actions before downloading the processed workbook.",
+      highlights: [
+        "Reads uploaded Excel sheets and presents their column headers for easy selection.",
+        "Supports multiple user-defined actions, such as converting a column to uppercase, multiplying salary values by 10, and creating a new calculated column.",
+        "Sends the selected transformations to the backend, which processes the spreadsheet and returns a downloadable result."
+      ],
+      techStack: ["React.js", "Node.js", "Excel Processing", "File Download"],
+      liveUrl: "https://datamoverpro.com/",
       featured: true
     }
   ],
@@ -33,7 +48,7 @@ const data = {
     {
       category: "Backend & AI Integrations",
       skills: [
-        "Node.js & Express.js", "FastAPI", "REST APIs & API Gateways",
+        "Node.js & Express.js", "REST APIs & API Gateways",
         "WebSockets / Socket.IO", "Microservices"
       ]
     },
@@ -161,11 +176,14 @@ const data = {
       org: "Lalitech India",
       period: "Mar 2025 – Present",
       location: "Pune (Onsite)",
+      project:
+        "AI-Powered Workplace Communication Assistant | React.js, FastAPI, Multi-LLM",
       highlights: [
-        "Architected a multi-LLM AI communication assistant from scratch using React.js and FastAPI.",
-        "Cut workplace draft generation time by 40% with dynamic quality scoring.",
-        "Built accessible, high-performance React frontends and increased session retention by 20%.",
-        "Automated AI email generation and meeting summaries, and integrated Stripe subscriptions."
+        "Built an AI-powered workplace assistant from scratch that connects with Google Chat, Slack and Google Meet, helping users summarize conversations, draft emails, generate replies and extract meeting action items.",
+        "Developed a browser extension and integrated multiple LLMs, including DeepSeek, Mistral, Gemma and Qwen, allowing users to choose AI models for their tasks.",
+        "Built custom AI roles where users can upload documents and reference files to generate emails and messages based on their organization's knowledge, role and communication context.",
+        "Implemented dynamic AI response quality scoring, reducing workplace drafting time by 40%, and improved user session retention by 20%.",
+        "Integrated Stripe subscriptions and developed accessible, high-performance React interfaces backed by FastAPI."
       ]
     },
     {
@@ -186,9 +204,11 @@ const data = {
       period: "Mar 2021 – Mar 2023",
       location: "Indore (Onsite)",
       highlights: [
-        "Managed a high-traffic eCommerce platform and led a team of 12.",
-        "Optimized workflows, customer retention and conversion rates.",
-        "Collaborated with client stakeholders to resolve platform issues and improve service delivery."
+        "Managed end-to-end eCommerce operations for client accounts, overseeing onboarding, payment processing, product catalog management and order lifecycle activities.",
+        "Managed product catalog updates, listing accuracy, order tracking and operational workflows to ensure clients could run their online businesses efficiently.",
+        "Worked closely with clients to manage their business operations on the platform, from setting up stores and publishing product listings to processing orders and handling payment-related workflows.",
+        "Coordinated with clients and cross-functional teams to improve operational processes, resolve business bottlenecks and ensure smooth day-to-day platform operations.",
+        "Led a team of 12 associates, managing workload distribution, operational performance and service delivery across client accounts."
       ]
     },
   ],

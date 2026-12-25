@@ -393,6 +393,14 @@
   font-weight: 700;
 }
 
+.experience-item-project {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .current-badge {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
@@ -1908,6 +1916,67 @@ a.contact-info-card:hover {
 .skill-monitor .monitor-nav-arrow:hover {
   border-color: var(--mon-accent, #38bdf8);
   color: var(--mon-accent, #38bdf8);
+}
+
+.layout[data-theme="light"] .skill-monitor .skill-screen-code {
+  background: var(--surface-alt);
+  border-color: var(--line);
+}
+
+.layout[data-theme="light"] .skill-monitor-bar {
+  background: linear-gradient(180deg, var(--surface), var(--surface-alt));
+  border-color: var(--line-strong);
+  color: var(--ink-secondary);
+}
+
+.layout[data-theme="light"] .monitor-address {
+  background: var(--surface-alt);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.layout[data-theme="light"] .monitor-close-btn {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.layout[data-theme="light"] .monitor-close-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.layout[data-theme="light"] .monitor-category-bar {
+  background: var(--surface-alt);
+  border-color: var(--line);
+}
+
+.layout[data-theme="light"] .monitor-cat-tab {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.layout[data-theme="light"] .monitor-cat-tab:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.layout[data-theme="light"] .monitor-skill-switcher {
+  background: var(--surface-alt);
+  border-color: var(--line);
+}
+
+.layout[data-theme="light"] .monitor-nav-arrow,
+.layout[data-theme="light"] .monitor-skill-pill {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.layout[data-theme="light"] .monitor-skill-pill:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 /* Monitor Category Switcher Bar */

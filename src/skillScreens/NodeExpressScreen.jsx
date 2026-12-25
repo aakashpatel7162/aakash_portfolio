@@ -251,6 +251,61 @@ const nodeDemoCss = `
       grid-template-columns: 1fr;
     }
   }
+
+  .layout[data-theme="light"] .nx-demo {
+    background: radial-gradient(600px 320px at 50% -10%, #f0fdf4 0%, #f8fafc 65%);
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  .layout[data-theme="light"] .nx-mix,
+  .layout[data-theme="light"] .nx-view,
+  .layout[data-theme="light"] .nx-meter {
+    background: #ffffff;
+    border-color: #e2e8f0;
+  }
+  .layout[data-theme="light"] .nx-chip,
+  .layout[data-theme="light"] .nx-nav button,
+  .layout[data-theme="light"] .nx-tile {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
+  }
+  .layout[data-theme="light"] .nx-node-pill {
+    background: #ecfdf5;
+    border-color: #68a063;
+    color: #166534;
+  }
+  .layout[data-theme="light"] .nx-nav button:hover {
+    color: #0f172a;
+    border-color: #68a063;
+  }
+  .layout[data-theme="light"] .nx-nav button.active {
+    color: #166534;
+    background: #dcfce7;
+    border-color: #68a063;
+  }
+  .layout[data-theme="light"] .nx-view h5,
+  .layout[data-theme="light"] .nx-view b {
+    color: #0f172a;
+  }
+  .layout[data-theme="light"] .nx-view p,
+  .layout[data-theme="light"] .nx-view ul,
+  .layout[data-theme="light"] .nx-meter,
+  .layout[data-theme="light"] .nx-tile i,
+  .layout[data-theme="light"] .nx-foot {
+    color: #475569;
+  }
+  .layout[data-theme="light"] .nx-meter-top,
+  .layout[data-theme="light"] .nx-big small,
+  .layout[data-theme="light"] .nx-bar-row .lbl {
+    color: #64748b;
+  }
+  .layout[data-theme="light"] .nx-bar {
+    background: #e2e8f0;
+  }
+  .layout[data-theme="light"] .nx-bar-row .val {
+    color: #334155;
+  }
 `;
 
 const ROUTES = ['/', '/docs', '/pricing', '/settings'];

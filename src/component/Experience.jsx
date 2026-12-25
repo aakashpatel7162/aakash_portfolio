@@ -59,6 +59,9 @@ const Experience = () => {
                         </span>
                       )}
                     </div>
+                    {item.project && (
+                      <span className="experience-item-project">{item.project}</span>
+                    )}
                     <span className="experience-item-org">
                       <WorkOutlineRoundedIcon fontSize="inherit" aria-hidden="true" />
                       {item.org}
