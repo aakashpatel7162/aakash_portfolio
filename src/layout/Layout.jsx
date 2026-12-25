@@ -5,7 +5,7 @@ import { Outlet } from 'react-router-dom';
 import { SiGithub } from 'react-icons/si';
 import { AiFillLinkedin } from 'react-icons/ai';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-// import PortfolioBot from '../component/PortfolioBot';
+import PortfolioBot from '../component/PortfolioBot';
 import './layout.style.css';
 
 export default function Layout() {
